@@ -19,9 +19,11 @@ class Reto(ABC):
     def aumentar_dificultad(self) -> None:
         if self.dificultad == NivelDificultad.FACIL:
             self.dificultad = NivelDificultad.MEDIO
+            self.generar_problema()
+
         elif self.dificultad == NivelDificultad.MEDIO:
             self.dificultad = NivelDificultad.DIFICIL
-
+            self.generar_problema()
 
 class RetoSecuencia(Reto):
 
